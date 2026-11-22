@@ -9,9 +9,28 @@ on:
 
 permissions:
   contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci_only_password
+          POSTGRES_DB: springlab8_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d springlab8_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/springlab8_ci
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: ci_only_password
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -19,5 +38,5 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-      - name: Test and package application
+      - name: Test and package application with PostgreSQL
         run: mvn -B -ntp verify
