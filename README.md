@@ -46,3 +46,7 @@ GitHub Actions workflow `.github/workflows/ci.yml` runs the same Maven check. Te
 - No authentication or authorization is implemented in the visible controllers.
 - Keep any database passwords out of public configuration and Git history.
 - Runtime integration with PostgreSQL has not yet been verified for this archival review.
+
+## Local database password
+
+Before starting on Windows CMD, run `set DB_PASSWORD=YOUR_LOCAL_POSTGRES_PASSWORD` and, if needed, `set DB_USER=YOUR_LOCAL_USER`. The password is no longer stored in source code. Older commits may still contain the previous value; rotate it if it was real. GitHub CI uses an isolated PostgreSQL service and test-only credentials.
